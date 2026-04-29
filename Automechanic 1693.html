@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Mobile Mechanic | 24/7 Car Repair & Battery Change | Sharjah & Dubai</title>
+  <meta name="description" content="Auto Mobile Mechanic – Sharjah & Dubai's top-rated 24/7 mobile car repair service. Roadside assistance, car battery change, and on-site maintenance at your doorstep. Call 050 872 5867." />
+  <meta name="keywords" content="mobile mechanic Sharjah, car battery change Sharjah, roadside assistance Dubai, auto mechanic near me, 24/7 car repair Sharjah, mobile car battery replacement, car breakdown service UAE" />
+  <meta name="author" content="Auto Mobile Mechanic" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Auto Mobile Mechanic | 24/7 Car Repair & Battery Change | Sharjah & Dubai" />
+  <meta property="og:description" content="Top-rated women-owned mobile mechanic service in Sharjah & Dubai. Fast, affordable roadside assistance and car battery replacement. Open 24/7." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://picsum.photos/seed/automechanic/1200/630" />
+  <meta property="og:url" content="https://automobilemechanic.ae" />
+
+  <!-- Schema JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Auto Mobile Mechanic",
+    "description": "24/7 Mobile car repair, battery replacement, and roadside assistance in Sharjah and Dubai.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "894G+8HH, Hay Al Nahda",
+      "addressLocality": "Sharjah",
+      "addressCountry": "AE"
+    },
+    "telephone": "+971508725867",
+    "openingHours": "Mo-Su 00:00-23:59",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.7",
+      "reviewCount": "13"
+    },
+    "priceRange": "$$",
+    "servesCuisine": "",
+    "url": "https://automobilemechanic.ae",
+    "sameAs": []
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neon: '#F59E0B',
+            neonHot: '#EF4444',
+            dark: '#0A0A0F',
+            darkCard: '#111118',
+            darkBorder: '#1E1E2E',
+            muted: '#6B7280',
+          },
+          fontFamily: {
+            display: ['Rajdhani', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #0A0A0F;
+      color: #E5E7EB;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ——— ANIMATIONS ——— */
+    @keyframes fade-in-up {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slide-in-left {
+      from { opacity: 0; transform: translateX(-50px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slide-in-right {
+      from { opacity: 0; transform: translateX(50px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes pulse-ring {
+      0%   { transform: scale(1);   opacity: 1; }
+      70%  { transform: scale(1.6); opacity: 0; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    @keyframes flicker {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.6; }
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes hero-glow {
+      0%, 100% { text-shadow: 0 0 20px rgba(245,158,11,0.4), 0 0 60px rgba(245,158,11,0.2); }
+      50%       { text-shadow: 0 0 40px rgba(245,158,11,0.8), 0 0 100px rgba(245,158,11,0.4); }
+    }
+
+    .animate-fade-in-up   { animation: fade-in-up   0.7s ease forwards; }
+    .animate-slide-left   { animation: slide-in-left  0.7s ease forwards; }
+    .animate-slide-right  { animation: slide-in-right 0.7s ease forwards; }
+
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* Pulsing WhatsApp */
+    .wa-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #25D366;
+      animation: pulse-ring 1.8s ease-out infinite;
+    }
+
+    /* Neon border glow */
+    .neon-border {
+      border: 1px solid rgba(245,158,11,0.3);
+      box-shadow: 0 0 15px rgba(245,158,11,0.1), inset 0 0 15px rgba(245,158,11,0.03);
+    }
+    .neon-border:hover {
+      border-color: rgba(245,158,11,0.7);
+      box-shadow: 0 0 30px rgba(245,158,11,0.25), inset 0 0 20px rgba(245,158,11,0.06);
+    }
+
+    /* Nav glass */
+    .glass-nav {
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(245,158,11,0.15);
+    }
+
+    /* Star rating */
+    .star { color: #F59E0B; }
+
+    /* Hero text glow */
+    .hero-glow { animation: hero-glow 3s ease-in-out infinite; }
+
+    /* Neon yellow text gradient */
+    .text-neon-gradient {
+      background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 50%, #F97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0A0A0F; }
+    ::-webkit-scrollbar-thumb { background: #F59E0B; border-radius: 3px; }
+
+    /* Status badge pulse */
+    @keyframes dot-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); }
+      70%       { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+    }
+    .dot-pulse { animation: dot-pulse 2s ease-in-out infinite; }
+    @keyframes dot-pulse-red {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.7); }
+      70%       { box-shadow: 0 0 0 8px rgba(239,68,68,0); }
+    }
+    .dot-pulse-red { animation: dot-pulse-red 2s ease-in-out infinite; }
+
+    /* Hex grid bg */
+    .hero-bg {
+      background-color: #0A0A0F;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(245,158,11,0.15) 0%, transparent 60%),
+        linear-gradient(rgba(245,158,11,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,158,11,0.03) 1px, transparent 1px);
+      background-size: auto, 60px 60px, 60px 60px;
+    }
+
+    /* Mobile nav toggle */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- ===== FLOATING WHATSAPP ===== -->
+<a href="https://wa.me/971508725867"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="fixed bottom-6 right-6 z-50 flex items-center justify-center w-16 h-16 rounded-full bg-[#25D366] shadow-2xl transition-transform duration-300 hover:scale-110"
+   style="position:fixed; bottom:1.5rem; right:1.5rem; z-index:9999;">
+  <span class="wa-pulse absolute inset-0 rounded-full"></span>
+  <i class="fab fa-whatsapp text-white text-3xl relative z-10"></i>
+</a>
+
+<!-- ===== STICKY HEADER ===== -->
+<header class="glass-nav fixed top-0 left-0 right-0 z-40">
+  <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 rounded-lg bg-neon flex items-center justify-center shadow-lg group-hover:shadow-yellow-500/40 transition-all duration-300">
+        <i class="fas fa-wrench text-black text-lg"></i>
+      </div>
+      <div>
+        <span class="font-display text-xl font-700 text-white tracking-wider" style="font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1.25rem; letter-spacing:0.05em;">AUTO MOBILE</span>
+        <span class="block text-[10px] text-neon font-semibold tracking-[0.2em] uppercase" style="color:#F59E0B;">MECHANIC</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+      <li><a href="#services" class="text-gray-400 hover:text-neon transition-colors duration-200">Services</a></li>
+      <li><a href="#reviews" class="text-gray-400 hover:text-neon transition-colors duration-200">Reviews</a></li>
+      <li><a href="#about" class="text-gray-400 hover:text-neon transition-colors duration-200">About</a></li>
+      <li><a href="#contact" class="text-gray-400 hover:text-neon transition-colors duration-200">Contact</a></li>
+    </ul>
+
+    <!-- Status + CTA -->
+    <div class="hidden md:flex items-center gap-4">
+      <!-- Dynamic hours badge -->
+      <div id="status-badge-header" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-700 bg-gray-900/60">
+        <span id="status-dot-header" class="w-2.5 h-2.5 rounded-full bg-green-400 dot-pulse"></span>
+        <span id="status-text-header" class="text-xs font-semibold text-green-400">Open Now</span>
+      </div>
+      <a href="tel:+971508725867"
+         class="flex items-center gap-2 px-4 py-2 rounded-lg bg-neon text-black font-bold text-sm hover:-translate-y-0.5 hover:shadow-lg hover:shadow-yellow-500/30 transition-all duration-300">
+        <i class="fas fa-phone-alt text-xs"></i> Call Now
+      </a>
+    </div>
+
+    <!-- Hamburger -->
+    <button id="hamburger" class="md:hidden text-gray-400 hover:text-neon transition-colors" aria-label="Toggle menu">
+      <i class="fas fa-bars text-xl"></i>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden border-t border-gray-800">
+    <div class="px-6 py-4 flex flex-col gap-4">
+      <a href="#services" class="text-gray-300 hover:text-neon transition-colors py-1" onclick="closeMobileMenu()">Services</a>
+      <a href="#reviews" class="text-gray-300 hover:text-neon transition-colors py-1" onclick="closeMobileMenu()">Reviews</a>
+      <a href="#about" class="text-gray-300 hover:text-neon transition-colors py-1" onclick="closeMobileMenu()">About</a>
+      <a href="#contact" class="text-gray-300 hover:text-neon transition-colors py-1" onclick="closeMobileMenu()">Contact</a>
+      <div class="flex items-center gap-3 pt-2 border-t border-gray-800">
+        <span id="status-dot-mob" class="w-2.5 h-2.5 rounded-full bg-green-400 dot-pulse"></span>
+        <span id="status-text-mob" class="text-xs font-semibold text-green-400">Open Now</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero-bg min-h-screen flex items-center pt-24 pb-16 relative overflow-hidden">
+    <!-- Decorative circles -->
+    <div class="absolute top-1/4 right-0 w-96 h-96 rounded-full opacity-5" style="background: radial-gradient(circle, #F59E0B, transparent 70%); transform:translateX(40%);"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 rounded-full opacity-5" style="background: radial-gradient(circle, #F59E0B, transparent 70%); transform:translateX(-30%) translateY(30%);"></div>
+
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center w-full">
+      <!-- Left -->
+      <div class="animate-slide-left">
+        <!-- Eyebrow -->
+        <div class="flex items-center gap-3 mb-6">
+          <span class="h-px w-12 bg-neon"></span>
+          <span class="text-neon text-xs font-bold tracking-[0.25em] uppercase">Sharjah & Dubai · 24/7</span>
+        </div>
+
+        <h1 class="font-display text-5xl md:text-7xl font-700 leading-tight mb-6 hero-glow" style="font-family:'Rajdhani',sans-serif; font-weight:700;">
+          <span class="text-white">YOUR CAR</span><br />
+          <span class="text-neon-gradient">FIXED FAST.</span><br />
+          <span class="text-white">AT YOUR</span><br />
+          <span class="text-neon-gradient">DOORSTEP.</span>
+        </h1>
+
+        <p class="text-gray-400 text-lg leading-relaxed mb-8 max-w-lg">
+          Sharjah's most trusted mobile mechanic. Car battery replacement, roadside assistance & full car maintenance — we come to <em>you</em>, wherever you are.
+        </p>
+
+        <!-- Rating stars -->
+        <div class="flex items-center gap-3 mb-8">
+          <div class="flex gap-1">
+            <i class="fas fa-star star text-lg"></i>
+            <i class="fas fa-star star text-lg"></i>
+            <i class="fas fa-star star text-lg"></i>
+            <i class="fas fa-star star text-lg"></i>
+            <i class="fas fa-star-half-alt star text-lg"></i>
+          </div>
+          <span class="text-white font-bold text-lg">4.7</span>
+          <span class="text-gray-500 text-sm">/ 5 (13 reviews)</span>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap gap-4">
+          <a href="https://wa.me/971508725867"
+             target="_blank"
+             class="flex items-center gap-3 px-8 py-4 rounded-xl bg-neon text-black font-bold text-base shadow-lg shadow-yellow-500/20 hover:-translate-y-1 hover:shadow-yellow-500/40 transition-all duration-300">
+            <i class="fab fa-whatsapp text-xl"></i>
+            WhatsApp Us Now
+          </a>
+          <a href="tel:+971508725867"
+             class="flex items-center gap-3 px-8 py-4 rounded-xl border border-gray-600 text-white font-semibold text-base hover:border-neon hover:text-neon hover:-translate-y-1 transition-all duration-300">
+            <i class="fas fa-phone-alt"></i>
+            050 872 5867
+          </a>
+        </div>
+
+        <!-- Women-owned badge -->
+        <div class="mt-6 flex items-center gap-2">
+          <i class="fas fa-venus text-neon text-sm"></i>
+          <span class="text-gray-500 text-xs tracking-wide">Proudly Women-Owned Business</span>
+        </div>
+      </div>
+
+      <!-- Right image card -->
+      <div class="animate-slide-right hidden lg:block">
+        <div class="relative">
+          <!-- Main image -->
+          <div class="rounded-2xl overflow-hidden shadow-2xl neon-border">
+            <img src="https://picsum.photos/seed/automechanic2026/700/500"
+                 alt="Mobile mechanic at work in Sharjah"
+                 class="w-full h-[420px] object-cover" />
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-transparent to-transparent rounded-2xl"></div>
+          </div>
+
+          <!-- Floating stat cards -->
+          <div class="absolute -bottom-6 -left-8 bg-darkCard border border-gray-800 rounded-2xl px-5 py-4 shadow-2xl">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-neon/10 flex items-center justify-center">
+                <i class="fas fa-bolt text-neon"></i>
+              </div>
+              <div>
+                <p class="text-white font-bold text-lg leading-tight">30 min</p>
+                <p class="text-gray-500 text-xs">Avg Response Time</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute -top-6 -right-6 bg-darkCard border border-gray-800 rounded-2xl px-5 py-4 shadow-2xl">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-neon/10 flex items-center justify-center">
+                <i class="fas fa-clock text-neon"></i>
+              </div>
+              <div>
+                <p class="text-white font-bold text-lg leading-tight">24 / 7</p>
+                <p class="text-gray-500 text-xs">Always Available</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+      <span class="text-gray-600 text-xs tracking-widest uppercase">Scroll</span>
+      <i class="fas fa-chevron-down text-neon text-sm"></i>
+    </div>
+  </section>
+
+  <!-- ===== TRUST STRIP ===== -->
+  <section class="border-y border-gray-800 bg-darkCard/60 py-8">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="reveal flex flex-col items-center gap-2">
+          <i class="fas fa-star text-neon text-2xl"></i>
+          <p class="text-2xl font-bold text-white font-display" style="font-family:'Rajdhani',sans-serif;">4.7 / 5</p>
+          <p class="text-gray-500 text-xs uppercase tracking-wider">Google Rating</p>
+        </div>
+        <div class="reveal flex flex-col items-center gap-2" style="transition-delay:0.1s;">
+          <i class="fas fa-users text-neon text-2xl"></i>
+          <p class="text-2xl font-bold text-white font-display" style="font-family:'Rajdhani',sans-serif;">13+</p>
+          <p class="text-gray-500 text-xs uppercase tracking-wider">Happy Clients</p>
+        </div>
+        <div class="reveal flex flex-col items-center gap-2" style="transition-delay:0.2s;">
+          <i class="fas fa-map-marker-alt text-neon text-2xl"></i>
+          <p class="text-2xl font-bold text-white font-display" style="font-family:'Rajdhani',sans-serif;">2 Cities</p>
+          <p class="text-gray-500 text-xs uppercase tracking-wider">Sharjah & Dubai</p>
+        </div>
+        <div class="reveal flex flex-col items-center gap-2" style="transition-delay:0.3s;">
+          <i class="fas fa-clock text-neon text-2xl"></i>
+          <p class="text-2xl font-bold text-white font-display" style="font-family:'Rajdhani',sans-serif;">24 / 7</p>
+          <p class="text-gray-500 text-xs uppercase tracking-wider">Always Open</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services" class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Section header -->
+      <div class="text-center mb-16 reveal">
+        <span class="text-neon text-xs font-bold tracking-[0.25em] uppercase">What We Do</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white mt-3 mb-4" style="font-family:'Rajdhani',sans-serif;">
+          Mobile Auto <span class="text-neon-gradient">Services</span>
+        </h2>
+        <p class="text-gray-400 max-w-xl mx-auto">We bring the garage to your location. Fast, affordable, and professional — anywhere in Sharjah and Dubai.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Service Card Template -->
+        <div class="reveal neon-border rounded-2xl p-8 bg-darkCard transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-yellow-500/10 cursor-default group">
+          <div class="w-14 h-14 rounded-xl bg-neon/10 flex items-center justify-center mb-6 group-hover:bg-neon/20 transition-colors duration-300">
+            <i class="fas fa-car-battery text-neon text-2xl"></i>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-3 font-display" style="font-family:'Rajdhani',sans-serif;">Car Battery Replacement</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Dead battery? We come to your home, office, or roadside and swap your battery on the spot. Fast and at an affordable price.</p>
+          <div class="mt-6 flex items-center gap-2 text-neon text-sm font-semibold group-hover:gap-3 transition-all duration-300">
+            <span>Learn More</span><i class="fas fa-arrow-right text-xs"></i>
+          </div>
+        </div>
+
+        <div class="reveal neon-border rounded-2xl p-8 bg-darkCard transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-yellow-500/10 cursor-default group" style="transition-delay:0.1s;">
+          <div class="w-14 h-14 rounded-xl bg-neon/10 flex items-center justify-center mb-6 group-hover:bg-neon/20 transition-colors duration-300">
+            <i class="fas fa-truck-pickup text-neon text-2xl"></i>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-3 font-display" style="font-family:'Rajdhani',sans-serif;">Roadside Assistance</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Stuck on the road? Our team dispatches immediately to get you moving again — any time of day or night.</p>
+          <div class="mt-6 flex items-center gap-2 text-neon text-sm font-semibold group-hover:gap-3 transition-all duration-300">
+            <span>Learn More</span><i class="fas fa-arrow-right text-xs"></i>
+          </div>
+        </div>
+
+        <div class="reveal neon-border rounded-2xl p-8 bg-darkCard transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-yellow-500/10 cursor-default group" style="transition-delay:0.2s;">
+          <div class="w-14 h-14 rounded-xl bg-neon/10 flex items-center justify-center mb-6 group-hover:bg-neon/20 transition-colors duration-300">
+            <i class="fas fa-oil-can text-neon text-2xl"></i>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-3 font-display" style="font-family:'Rajdhani',sans-serif;">Oil & Fluid Service</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Engine oil changes, coolant top-ups, brake fluid and more — professional maintenance delivered to your driveway.</p>
+          <div class="mt-6 flex items-center gap-2 text-neon text-sm font-semibold group-hover:gap-3 transition-all duration-300">
+            <span>Learn More</span><i class="fas fa-arrow-right text-xs"></i>
+          </div>
+        </div>
+
+        <div class="reveal neon-border rounded-2xl p-8 bg-darkCard transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-yellow-500/10 cursor-default group" style="transition-delay:0.3s;">
+          <div class="w-14 h-14 rounded-xl bg-neon/10 flex items-center justify-center mb-6 group-hover:bg-neon/20 transition-colors duration-300">
+            <i class="fas fa-tire text-neon text-2xl"></i>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-3 font-display" style="font-family:'Rajdhani',sans-serif;">Tyre Change & Inflation</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Puncture or flat tyre? We handle tyre replacement, rotation, and inflation wherever you are in the UAE.</p>
+          <div class="mt-6 flex items-center gap-2 text-neon text-sm font-semibold group-hover:gap-3 transition-all duration-300">
+            <span>Learn More</span><i class="fas fa-arrow-right text-xs"></i>
+          </div>
+        </div>
+
+        <div class="reveal neon-border rounded-2xl p-8 bg-darkCard transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-yellow-500/10 cursor-default group" style="transition-delay:0.4s;">
+          <div class="w-14 h-14 rounded-xl bg-neon/10 flex items-center justify-center mb-6 group-hover:bg-neon/20 transition-colors duration-300">
+            <i class="fas fa-toolbox text-neon text-2xl"></i>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-3 font-display" style="font-family:'Rajdhani',sans-serif;">Engine Diagnostics</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Warning light on? We use professional diagnostic tools to pinpoint the issue and advise on the best repair plan.</p>
+          <div class="mt-6 flex items-center gap-2 text-neon text-sm font-semibold group-hover:gap-3 transition-all duration-300">
+            <span>Learn More</span><i class="fas fa-arrow-right text-xs"></i>
+          </div>
+        </div>
+
+        <div class="reveal neon-border rounded-2xl p-8 bg-darkCard transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-yellow-500/10 cursor-default group" style="transition-delay:0.5s;">
+          <div class="w-14 h-14 rounded-xl bg-neon/10 flex items-center justify-center mb-6 group-hover:bg-neon/20 transition-colors duration-300">
+            <i class="fas fa-snowflake text-neon text-2xl"></i>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-3 font-display" style="font-family:'Rajdhani',sans-serif;">AC & Electrical Repairs</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">From a faulty AC compressor to electrical faults and wiring issues — our mobile team handles it all on-site.</p>
+          <div class="mt-6 flex items-center gap-2 text-neon text-sm font-semibold group-hover:gap-3 transition-all duration-300">
+            <span>Learn More</span><i class="fas fa-arrow-right text-xs"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section id="about" class="py-24 relative" style="background: linear-gradient(135deg, rgba(245,158,11,0.04) 0%, transparent 50%);">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 reveal">
+        <span class="text-neon text-xs font-bold tracking-[0.25em] uppercase">Simple Process</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white mt-3" style="font-family:'Rajdhani',sans-serif;">
+          How It <span class="text-neon-gradient">Works</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 relative">
+        <!-- Line connector (desktop) -->
+        <div class="hidden md:block absolute top-12 left-[calc(33%+2rem)] right-[calc(33%+2rem)] h-px bg-gradient-to-r from-neon/20 via-neon/60 to-neon/20"></div>
+
+        <div class="reveal text-center">
+          <div class="relative inline-block mb-6">
+            <div class="w-24 h-24 rounded-full border-2 border-neon/40 flex items-center justify-center mx-auto bg-darkCard shadow-lg shadow-yellow-500/10">
+              <i class="fab fa-whatsapp text-neon text-4xl"></i>
+            </div>
+            <span class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-neon text-black text-xs font-bold flex items-center justify-center">1</span>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-3 font-display" style="font-family:'Rajdhani',sans-serif;">WhatsApp or Call</h3>
+          <p class="text-gray-400 text-sm">Message or call us on <span class="text-neon">050 872 5867</span>. Describe your car problem and share your location.</p>
+        </div>
+
+        <div class="reveal text-center" style="transition-delay:0.15s;">
+          <div class="relative inline-block mb-6">
+            <div class="w-24 h-24 rounded-full border-2 border-neon/40 flex items-center justify-center mx-auto bg-darkCard shadow-lg shadow-yellow-500/10">
+              <i class="fas fa-map-pin text-neon text-4xl"></i>
+            </div>
+            <span class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-neon text-black text-xs font-bold flex items-center justify-center">2</span>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-3 font-display" style="font-family:'Rajdhani',sans-serif;">We Come to You</h3>
+          <p class="text-gray-400 text-sm">Our mechanic dispatches immediately to your home, office, or roadside location in Sharjah or Dubai.</p>
+        </div>
+
+        <div class="reveal text-center" style="transition-delay:0.3s;">
+          <div class="relative inline-block mb-6">
+            <div class="w-24 h-24 rounded-full border-2 border-neon/40 flex items-center justify-center mx-auto bg-darkCard shadow-lg shadow-yellow-500/10">
+              <i class="fas fa-check-circle text-neon text-4xl"></i>
+            </div>
+            <span class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-neon text-black text-xs font-bold flex items-center justify-center">3</span>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-3 font-display" style="font-family:'Rajdhani',sans-serif;">Fixed & Back on Road</h3>
+          <p class="text-gray-400 text-sm">We fix your car on the spot at an affordable, transparent price. No hidden fees. No garage waiting time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section id="reviews" class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 reveal">
+        <span class="text-neon text-xs font-bold tracking-[0.25em] uppercase">What Clients Say</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white mt-3 mb-4" style="font-family:'Rajdhani',sans-serif;">
+          Real <span class="text-neon-gradient">Reviews</span>
+        </h2>
+        <!-- Stars summary -->
+        <div class="flex items-center justify-center gap-4 mt-6">
+          <p class="text-6xl font-bold text-white font-display" style="font-family:'Rajdhani',sans-serif;">4.7</p>
+          <div>
+            <div class="flex gap-1 mb-1">
+              <i class="fas fa-star star text-xl"></i>
+              <i class="fas fa-star star text-xl"></i>
+              <i class="fas fa-star star text-xl"></i>
+              <i class="fas fa-star star text-xl"></i>
+              <i class="fas fa-star-half-alt star text-xl"></i>
+            </div>
+            <p class="text-gray-400 text-sm">Based on 13 Google reviews</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Review 1 -->
+        <article class="reveal neon-border rounded-2xl p-7 bg-darkCard transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-yellow-500/10">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-11 h-11 rounded-full flex items-center justify-center font-bold text-black text-base" style="background: linear-gradient(135deg, #F59E0B, #F97316);">A</div>
+            <div>
+              <p class="text-white font-semibold text-sm">Adem Mohammed</p>
+              <p class="text-gray-500 text-xs">5 months ago</p>
+            </div>
+            <div class="ml-auto flex gap-0.5">
+              <i class="fas fa-star star text-xs"></i>
+              <i class="fas fa-star star text-xs"></i>
+              <i class="fas fa-star star text-xs"></i>
+              <i class="fas fa-star star text-xs"></i>
+              <i class="fas fa-star star text-xs"></i>
+            </div>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed italic">"I called him for my car battery change he came my home and replace my car battery affordable price fast service thanks"</p>
+          <div class="mt-4 flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-neon/10 text-neon text-xs font-semibold border border-neon/20">Car Battery</span>
+          </div>
+        </article>
+
+        <!-- Review 2 -->
+        <article class="reveal neon-border rounded-2xl p-7 bg-darkCard transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-yellow-500/10" style="transition-delay:0.1s;">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-11 h-11 rounded-full flex items-center justify-center font-bold text-black text-base" style="background: linear-gradient(135deg, #F59E0B, #F97316);">S</div>
+            <div>
+              <p class="text-white font-semibold text-sm">Shahwali Khan</p>
+              <p class="text-gray-500 text-xs">7 months ago</p>
+            </div>
+            <div class="ml-auto flex gap-0.5">
+              <i class="fas fa-star star text-xs"></i>
+              <i class="fas fa-star star text-xs"></i>
+              <i class="fas fa-star star text-xs"></i>
+              <i class="fas fa-star star text-xs"></i>
+              <i class="fas fa-star star text-xs"></i>
+            </div>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed italic">"Such a good guys today early morning my car not starting so i called him he came my home and replace my car battery reasonable price and fast service thanks Mir Ali"</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-neon/10 text-neon text-xs font-semibold border border-neon/20">Car Battery</span>
+            <span class="px-2 py-0.5 rounded-full bg-neon/10 text-neon text-xs font-semibold border border-neon/20">Early Morning</span>
+          </div>
+          <!-- Owner reply -->
+          <div class="mt-4 pl-4 border-l-2 border-neon/30">
+            <p class="text-gray-500 text-xs italic">"Thanks for giving feedback" — <span class="text-neon">Owner</span></p>
+          </div>
+        </article>
+
+        <!-- Review 3 -->
+        <article class="reveal neon-border rounded-2xl p-7 bg-darkCard transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-yellow-500/10" style="transition-delay:0.2s;">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-11 h-11 rounded-full flex items-center justify-center font-bold text-black text-base" style="background: linear-gradient(135deg, #F59E0B, #F97316);">S</div>
+            <div>
+              <p class="text-white font-semibold text-sm">Shahzaib Ali</p>
+              <p class="text-gray-500 text-xs">6 months ago</p>
+            </div>
+            <div class="ml-auto flex gap-0.5">
+              <i class="fas fa-star star text-xs"></i>
+              <i class="fas fa-star star text-xs"></i>
+              <i class="fas fa-star star text-xs"></i>
+              <i class="fas fa-star star text-xs"></i>
+              <i class="fas fa-star star text-xs"></i>
+            </div>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed italic">"This company providing mobile mechanic service in Dubai and Sharjah good service affordable price I did change my car battery with him thanks"</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-neon/10 text-neon text-xs font-semibold border border-neon/20">Dubai</span>
+            <span class="px-2 py-0.5 rounded-full bg-neon/10 text-neon text-xs font-semibold border border-neon/20">Sharjah</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- More reviews CTA -->
+      <div class="text-center mt-10 reveal">
+        <a href="https://wa.me/971508725867?text=Hi%2C%20I%20want%20to%20book%20your%20mobile%20mechanic%20service."
+           target="_blank"
+           class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-neon text-black font-bold text-base shadow-lg shadow-yellow-500/20 hover:-translate-y-1 hover:shadow-yellow-500/40 transition-all duration-300">
+          <i class="fab fa-whatsapp text-xl"></i>
+          Book Your Service Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT & HOURS ===== -->
+  <section id="contact" class="py-24" style="background: linear-gradient(180deg, rgba(245,158,11,0.03) 0%, transparent 100%);">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 reveal">
+        <span class="text-neon text-xs font-bold tracking-[0.25em] uppercase">Get in Touch</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white mt-3" style="font-family:'Rajdhani',sans-serif;">
+          Contact <span class="text-neon-gradient">Us</span>
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <!-- Left: Form + Info -->
+        <div class="reveal-left">
+          <!-- WhatsApp Form -->
+          <div class="neon-border rounded-2xl p-8 bg-darkCard mb-8">
+            <h3 class="text-white font-bold text-2xl mb-2 font-display" style="font-family:'Rajdhani',sans-serif;">
+              <i class="fab fa-whatsapp text-neon mr-2"></i>Send Us a Message
+            </h3>
+            <p class="text-gray-500 text-sm mb-6">Fill in the form and we'll open WhatsApp with your message pre-filled.</p>
+
+            <form id="wa-form" onsubmit="sendToWhatsApp(event)" novalidate>
+              <div class="mb-5">
+                <label class="block text-gray-400 text-xs font-semibold uppercase tracking-wider mb-2">Your Name</label>
+                <input type="text" id="wa-name" required placeholder="e.g. Ahmed Al Rashid"
+                       class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-neon transition-colors duration-200" />
+              </div>
+              <div class="mb-5">
+                <label class="block text-gray-400 text-xs font-semibold uppercase tracking-wider mb-2">Service Needed</label>
+                <select id="wa-service" required
+                        class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-neon transition-colors duration-200 appearance-none">
+                  <option value="" disabled selected>Select a service…</option>
+                  <option>Car Battery Replacement</option>
+                  <option>Roadside Assistance</option>
+                  <option>Oil & Fluid Service</option>
+                  <option>Tyre Change</option>
+                  <option>Engine Diagnostics</option>
+                  <option>AC & Electrical Repairs</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="mb-6">
+                <label class="block text-gray-400 text-xs font-semibold uppercase tracking-wider mb-2">Your Message / Location</label>
+                <textarea id="wa-msg" rows="4" placeholder="Describe your issue and share your location…"
+                          class="w-full bg-dark border border-gray-700 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-neon transition-colors duration-200 resize-none"></textarea>
+              </div>
+              <button type="submit"
+                      class="w-full flex items-center justify-center gap-3 py-4 rounded-xl bg-neon text-black font-bold text-base shadow-lg shadow-yellow-500/20 hover:-translate-y-1 hover:shadow-yellow-500/40 transition-all duration-300">
+                <i class="fab fa-whatsapp text-xl"></i>
+                Send via WhatsApp
+              </button>
+            </form>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <a href="tel:+971508725867" class="neon-border rounded-xl p-5 bg-darkCard flex items-center gap-4 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 group">
+              <div class="w-12 h-12 rounded-full bg-neon/10 flex items-center justify-center group-hover:bg-neon/20 transition-colors duration-300">
+                <i class="fas fa-phone-alt text-neon text-lg"></i>
+              </div>
+              <div>
+                <p class="text-gray-500 text-xs mb-1">Call Us</p>
+                <p class="text-white font-bold">050 872 5867</p>
+              </div>
+            </a>
+            <div class="neon-border rounded-xl p-5 bg-darkCard flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-neon/10 flex items-center justify-center">
+                <i class="fas fa-map-marker-alt text-neon text-lg"></i>
+              </div>
+              <div>
+                <p class="text-gray-500 text-xs mb-1">Location</p>
+                <p class="text-white font-bold text-sm">Hay Al Nahda, Sharjah</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Hours + Map -->
+        <div class="reveal-right">
+          <!-- Business Hours -->
+          <div class="neon-border rounded-2xl p-8 bg-darkCard mb-6">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-white font-bold text-2xl font-display" style="font-family:'Rajdhani',sans-serif;">
+                <i class="fas fa-clock text-neon mr-2"></i>Business Hours
+              </h3>
+              <!-- Status Badge (Contact Section) -->
+              <div id="status-badge-contact" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-500/10 border border-green-500/30">
+                <span id="status-dot-contact" class="w-2.5 h-2.5 rounded-full bg-green-400 dot-pulse"></span>
+                <span id="status-text-contact" class="text-xs font-bold text-green-400">Open Now</span>
+              </div>
+            </div>
+
+            <div class="space-y-3" id="hours-list">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+          <!-- Map Placeholder -->
+          <div class="neon-border rounded-2xl overflow-hidden bg-darkCard" style="height:220px; position:relative;">
+            <iframe
+              src="https://www.google.com/maps?q=Hay+Al+Nahda,+Sharjah,+UAE&output=embed"
+              width="100%" height="220" style="border:0; filter: grayscale(80%) invert(90%) hue-rotate(175deg) brightness(0.7);"
+              allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              title="Auto Mobile Mechanic Location – Hay Al Nahda, Sharjah">
+            </iframe>
+            <div class="absolute inset-0 pointer-events-none" style="box-shadow: inset 0 0 30px rgba(245,158,11,0.08);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<div style="text-align: center; padding: 2rem; background-color: #0f172a; color: #fff; margin-top: 4rem;">
+  <p style="margin: 0; font-size: 14px; opacity: 0.9;">&copy; 2026 Auto Mobile Mechanic. All Rights Reserved.</p>
+  <p style="margin-top: 5px; font-size: 12px; opacity: 0.5;">Powered by ZAQ Technologies</p>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  // ————————————————————————————————————————
+  // 1. MOBILE NAV
+  // ————————————————————————————————————————
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+  }
+
+  // ————————————————————————————————————————
+  // 2. DYNAMIC BUSINESS HOURS ENGINE
+  // ————————————————————————————————————————
+  const businessHours = {
+    0: { open: true, label: 'Open 24 hours', start: 0,  end: 24 }, // Sunday
+    1: { open: true, label: 'Open 24 hours', start: 0,  end: 24 }, // Monday
+    2: { open: true, label: 'Open 24 hours', start: 0,  end: 24 }, // Tuesday
+    3: { open: true, label: 'Open 24 hours', start: 0,  end: 24 }, // Wednesday
+    4: { open: true, label: 'Open 24 hours', start: 0,  end: 24 }, // Thursday
+    5: { open: true, label: 'Open 24 hours', start: 0,  end: 24 }, // Friday
+    6: { open: true, label: 'Open 24 hours', start: 0,  end: 24 }, // Saturday
+  };
+  const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+  function checkBusinessStatus() {
+    const now    = new Date();
+    const day    = now.getDay();
+    const hour   = now.getHours() + now.getMinutes() / 60;
+    const today  = businessHours[day];
+    const isOpen = today.open && hour >= today.start && hour < today.end;
+
+    // Update all badges
+    ['header','contact','mob'].forEach(id => {
+      const dot  = document.getElementById(`status-dot-${id}`);
+      const text = document.getElementById(`status-text-${id}`);
+      if (!dot || !text) return;
+      if (isOpen) {
+        dot.className  = 'w-2.5 h-2.5 rounded-full bg-green-400 dot-pulse';
+        text.className = 'text-xs font-bold text-green-400';
+        text.textContent = 'Open Now';
+        const badge = document.getElementById(`status-badge-${id}`);
+        if (badge) {
+          badge.className = `flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-500/10 border border-green-500/30`;
+        }
+      } else {
+        dot.className  = 'w-2.5 h-2.5 rounded-full bg-red-400 dot-pulse-red';
+        text.className = 'text-xs font-bold text-red-400';
+        text.textContent = 'Closed';
+        const badge = document.getElementById(`status-badge-${id}`);
+        if (badge) {
+          badge.className = `flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/30`;
+        }
+      }
+    });
+    return isOpen;
+  }
+
+  function renderHoursList() {
+    const list = document.getElementById('hours-list');
+    if (!list) return;
+    const todayDay = new Date().getDay();
+    let html = '';
+    [3,4,5,6,0,1,2].forEach(dayIdx => {
+      const isToday = dayIdx === todayDay;
+      const hrs     = businessHours[dayIdx];
+      html += `
+        <div class="flex items-center justify-between py-2.5 border-b border-gray-800/60 last:border-0 ${isToday ? 'rounded-lg px-3 -mx-3' : ''}" 
+             style="${isToday ? 'background:rgba(245,158,11,0.07); border:1px solid rgba(245,158,11,0.15);' : ''}">
+          <span class="text-sm font-medium ${isToday ? 'text-neon' : 'text-gray-400'}" style="${isToday ? 'color:#F59E0B;' : ''}">
+            ${isToday ? '<i class="fas fa-caret-right mr-1"></i>' : ''}${dayNames[dayIdx]}${isToday ? ' (Today)' : ''}
+          </span>
+          <span class="text-sm font-bold ${isToday ? 'text-white' : 'text-gray-300'}">${hrs.label}</span>
+        </div>`;
+    });
+    list.innerHTML = html;
+  }
+
+  checkBusinessStatus();
+  renderHoursList();
+  setInterval(checkBusinessStatus, 60000);
+
+  // ————————————————————————————————————————
+  // 3. WHATSAPP FORM
+  // ————————————————————————————————————————
+  function sendToWhatsApp(e) {
+    e.preventDefault();
+    const name    = document.getElementById('wa-name').value.trim();
+    const service = document.getElementById('wa-service').value;
+    const msg     = document.getElementById('wa-msg').value.trim();
+
+    if (!name || !service) {
+      alert('Please fill in your name and select a service.');
+      return;
+    }
+
+    const text = `Hello Auto Mobile Mechanic! 👋\n\nMy name is *${name}*.\n\n🔧 *Service Needed:* ${service}\n\n📝 *Details:* ${msg || 'N/A'}\n\nPlease confirm availability. Thank you!`;
+    const url  = `https://wa.me/971508725867?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+  }
+
+  // ————————————————————————————————————————
+  // 4. INTERSECTION OBSERVER – SCROLL ANIMATIONS
+  // ————————————————————————————————————————
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer  = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ————————————————————————————————————————
+  // 5. SMOOTH SCROLL FOR NAV LINKS
+  // ————————————————————————————————————————
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
